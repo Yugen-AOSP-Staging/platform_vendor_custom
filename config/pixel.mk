@@ -1,6 +1,10 @@
 # Toggle GMS/Pixel apps (set to false in device config for a Vanilla build)
 WITH_GMS ?= true
 
+# PixelSetupWizardOverlay
+PRODUCT_PACKAGES += \
+	PixelSetupWizardOverlayExpressive
+
 # Pixel Clocks
 $(call inherit-product, vendor/pixel/clocks/products/clocks.mk)
 
