@@ -55,6 +55,7 @@ PRODUCT_COPY_FILES += \
     vendor/custom/fonts/Geist-MediumItalic.ttf:$(TARGET_COPY_OUT_PRODUCT)/fonts/Geist-MediumItalic.ttf \
     vendor/custom/fonts/Geist-Bold.ttf:$(TARGET_COPY_OUT_PRODUCT)/fonts/Geist-Bold.ttf \
     vendor/custom/fonts/Geist-BoldItalic.ttf:$(TARGET_COPY_OUT_PRODUCT)/fonts/Geist-BoldItalic.ttf \
+    vendor/custom/fonts/GeistSerif-Regular.ttf:$(TARGET_COPY_OUT_PRODUCT)/fonts/GeistSerif-Regular.ttf \
     vendor/custom/fonts/OFL.txt:$(TARGET_COPY_OUT_PRODUCT)/fonts/Geist-OFL.txt
 
 # GMS

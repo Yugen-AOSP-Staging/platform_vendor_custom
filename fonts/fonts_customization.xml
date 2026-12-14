@@ -21,8 +21,8 @@
      A "new-named-family" entry replaces the system family of the same name
      (see FontListParser#readFamilies: system families whose name is defined
      here are skipped), so "sans-serif" (all UI text) resolves to Geist Sans
-     while the rest of the fallback chain is untouched. "monospace" is left to
-     the system default.
+     and "serif" resolves to Geist Serif, while the rest of the fallback chain
+     is untouched. "monospace" is left to the system default.
 -->
 <fonts-modification version="1">
     <family customizationType="new-named-family" name="sans-serif">
@@ -32,5 +32,14 @@
         <font weight="500" style="italic">Geist-MediumItalic.ttf</font>
         <font weight="700" style="normal">Geist-Bold.ttf</font>
         <font weight="700" style="italic">Geist-BoldItalic.ttf</font>
+    </family>
+    <!-- "serif" is replaced by Geist Serif, so any serif text (and Compose's
+         FontFamily.Serif) resolves to it. "geist-serif" is the same files under
+         an explicit name for callers that do not want the generic alias. -->
+    <family customizationType="new-named-family" name="serif">
+        <font weight="400" style="normal">GeistSerif-Regular.ttf</font>
+    </family>
+    <family customizationType="new-named-family" name="geist-serif">
+        <font weight="400" style="normal">GeistSerif-Regular.ttf</font>
     </family>
 </fonts-modification>
