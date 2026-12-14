@@ -44,6 +44,19 @@ PRODUCT_COPY_FILES += \
 endif
 endif
 
+# Fonts
+# Geist Sans (OFL-1.1) replaces the "sans-serif" family.
+# See vendor/custom/fonts/README.md.
+PRODUCT_COPY_FILES += \
+    vendor/custom/fonts/fonts_customization.xml:$(TARGET_COPY_OUT_PRODUCT)/etc/fonts_customization.xml \
+    vendor/custom/fonts/Geist-Regular.ttf:$(TARGET_COPY_OUT_PRODUCT)/fonts/Geist-Regular.ttf \
+    vendor/custom/fonts/Geist-Italic.ttf:$(TARGET_COPY_OUT_PRODUCT)/fonts/Geist-Italic.ttf \
+    vendor/custom/fonts/Geist-Medium.ttf:$(TARGET_COPY_OUT_PRODUCT)/fonts/Geist-Medium.ttf \
+    vendor/custom/fonts/Geist-MediumItalic.ttf:$(TARGET_COPY_OUT_PRODUCT)/fonts/Geist-MediumItalic.ttf \
+    vendor/custom/fonts/Geist-Bold.ttf:$(TARGET_COPY_OUT_PRODUCT)/fonts/Geist-Bold.ttf \
+    vendor/custom/fonts/Geist-BoldItalic.ttf:$(TARGET_COPY_OUT_PRODUCT)/fonts/Geist-BoldItalic.ttf \
+    vendor/custom/fonts/OFL.txt:$(TARGET_COPY_OUT_PRODUCT)/fonts/Geist-OFL.txt
+
 # GMS
 include vendor/custom/config/pixel.mk
 

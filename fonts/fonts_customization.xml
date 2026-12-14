@@ -1,0 +1,36 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!--
+     Copyright (C) 2026 The YugenProject Project
+
+     Licensed under the Apache License, Version 2.0 (the "License");
+     you may not use this file except in compliance with the License.
+     You may obtain a copy of the License at
+
+          http://www.apache.org/licenses/LICENSE-2.0
+
+     Unless required by applicable law or agreed to in writing, software
+     distributed under the License is distributed on an "AS IS" BASIS,
+     WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied.
+     See the License for the specific language governing permissions and
+     limitations under the License.
+-->
+<!--
+     OEM font customization. Installed to /product/etc/fonts_customization.xml,
+     with the font files in /product/fonts/.
+
+     A "new-named-family" entry replaces the system family of the same name
+     (see FontListParser#readFamilies: system families whose name is defined
+     here are skipped), so "sans-serif" (all UI text) resolves to Geist Sans
+     while the rest of the fallback chain is untouched. "monospace" is left to
+     the system default.
+-->
+<fonts-modification version="1">
+    <family customizationType="new-named-family" name="sans-serif">
+        <font weight="400" style="normal">Geist-Regular.ttf</font>
+        <font weight="400" style="italic">Geist-Italic.ttf</font>
+        <font weight="500" style="normal">Geist-Medium.ttf</font>
+        <font weight="500" style="italic">Geist-MediumItalic.ttf</font>
+        <font weight="700" style="normal">Geist-Bold.ttf</font>
+        <font weight="700" style="italic">Geist-BoldItalic.ttf</font>
+    </family>
+</fonts-modification>
