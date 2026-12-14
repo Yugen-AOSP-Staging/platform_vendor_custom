@@ -29,7 +29,7 @@ function brunch()
 {
     breakfast $*
     if [ $? -eq 0 ]; then
-        mka pixelos
+        mka yugen
     else
         echo "No such item in brunch menu. Try 'breakfast'"
         return 1
@@ -51,7 +51,7 @@ function breakfast()
             # A buildtype was specified, assume a full device name
             lunch $target
         else
-            # This is probably just the PixelOS model name
+            # This is probably just the YugenProject model name
             if [ -z "$variant" ]; then
                 variant="userdebug"
             fi
@@ -67,7 +67,7 @@ alias bib=breakfast
 function eat()
 {
     if [ "$OUT" ] ; then
-        ZIPPATH=`ls -tr "$OUT"/PixelOS_*.zip | tail -1`
+        ZIPPATH=`ls -tr "$OUT"/YugenProject_*.zip | tail -1`
         if [ ! -f $ZIPPATH ] ; then
             echo "Nothing to eat"
             return 1
@@ -205,28 +205,28 @@ function dddclient()
    fi
 }
 
-function pixelosremote()
+function yugenremote()
 {
     if ! git rev-parse --git-dir &> /dev/null
     then
         echo ".git directory not found. Please run this from the root directory of the Android repository you wish to set up."
         return 1
     fi
-    git remote rm pixelos 2> /dev/null
+    git remote rm yugen 2> /dev/null
     local REMOTE=$(git config --get remote.github.projectname)
-    local PIXELOS="true"
+    local YUGEN="true"
     if [ -z "$REMOTE" ]
     then
         REMOTE=$(git config --get remote.aosp.projectname)
-        PIXELOS="false"
+        YUGEN="false"
     fi
     if [ -z "$REMOTE" ]
     then
         REMOTE=$(git config --get remote.clo.projectname)
-        PIXELOS="false"
+        YUGEN="false"
     fi
 
-    if [ $PIXELOS = "false" ]
+    if [ $YUGEN = "false" ]
     then
         local PROJECT=$(echo $REMOTE | sed -e "s#platform/#android/#g; s#/#_#g")
         local PFX="PixelOS/"
@@ -234,14 +234,14 @@ function pixelosremote()
         local PROJECT=$REMOTE
     fi
 
-    local PIXELOS_USER=$(git config --get review.review.pixelos.net.username)
-    if [ -z "$PIXELOS_USER" ]
+    local YUGEN_USER=$(git config --get review.review.pixelos.net.username)
+    if [ -z "$YUGEN_USER" ]
     then
-        git remote add pixelos ssh://review.pixelos.net:29418/$PFX$PROJECT
+        git remote add yugen ssh://review.pixelos.net:29418/$PFX$PROJECT
     else
-        git remote add pixelos ssh://$PIXELOS_USER@review.pixelos.net:29418/$PFX$PROJECT
+        git remote add yugen ssh://$YUGEN_USER@review.pixelos.net:29418/$PFX$PROJECT
     fi
-    echo "Remote 'pixelos' created"
+    echo "Remote 'yugen' created"
 }
 
 function aospremote()
@@ -417,7 +417,7 @@ function installrecovery()
     fi
 }
 
-function pixelosgerrit() {
+function yugengerrit() {
     if [ "$(basename $SHELL)" = "zsh" ]; then
         # zsh does not define FUNCNAME, derive from funcstack
         local FUNCNAME=$funcstack[1]
@@ -463,7 +463,7 @@ EOF
             case $1 in
                 __cmg_*) echo "For internal use only." ;;
                 changes|for)
-                    if [ "$FUNCNAME" = "pixelosgerrit" ]; then
+                    if [ "$FUNCNAME" = "yugengerrit" ]; then
                         echo "'$FUNCNAME $1' is deprecated."
                     fi
                     ;;
@@ -556,7 +556,7 @@ EOF
                 ${local_branch}:refs/for/$remote_branch || return 1
             ;;
         changes|for)
-            if [ "$FUNCNAME" = "pixelosgerrit" ]; then
+            if [ "$FUNCNAME" = "yugengerrit" ]; then
                 echo >&2 "'$FUNCNAME $command' is deprecated."
             fi
             ;;
@@ -655,15 +655,15 @@ EOF
     esac
 }
 
-function pixelosrebase() {
+function yugenrebase() {
     local repo=$1
     local refs=$2
     local pwd="$(pwd)"
     local dir="$(gettop)/$repo"
 
     if [ -z $repo ] || [ -z $refs ]; then
-        echo "PixelOS Gerrit Rebase Usage: "
-        echo "      pixelosrebase <path to project> <patch IDs on Gerrit>"
+        echo "YugenProject Gerrit Rebase Usage: "
+        echo "      yugenrebase <path to project> <patch IDs on Gerrit>"
         echo "      The patch IDs appear on the Gerrit commands that are offered."
         echo "      They consist on a series of numbers and slashes, after the text"
         echo "      refs/changes. For example, the ID in the following command is 26/8126/2"

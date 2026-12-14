@@ -4,5 +4,5 @@ $(call inherit-product, vendor/lineage/config/common_mini_tablet.mk)
 # Define tablet-specific variables
 TARGET_IS_TABLET := true
 
-# Inherit some common PixelOS stuff.
+# Inherit some common YugenProject stuff.
 $(call inherit-product, vendor/custom/config/common.mk)

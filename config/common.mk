@@ -1,4 +1,4 @@
-# Common PixelOS stuff.
+# Common YugenProject stuff.
 
 # Bootanimation
 ifeq ($(strip $(TARGET_SCREEN_WIDTH)),)
@@ -8,7 +8,7 @@ else
 endif
 
 PRODUCT_PACKAGES += \
-    bootanimation_pixelos
+    bootanimation_yugenproject
 
 # Call Recording
 TARGET_CALL_RECORDING_SUPPORTED ?= true
