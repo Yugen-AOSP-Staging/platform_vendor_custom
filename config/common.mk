@@ -111,3 +111,5 @@ SOONG_CONFIG_lineageGlobalVars += \
 
 # Soong bool variables
 SOONG_CONFIG_lineageGlobalVars_spoof_first_api_level_32 := $(SPOOF_FIRST_API_LEVEL_32)
+
+$(call inherit-product-if-exists, vendor/custom/config/tunne.mk)

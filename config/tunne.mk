@@ -1,0 +1,14 @@
+PRODUCT_SYSTEM_PROPERTIES += \
+persist.device_config.activity_manager_native_boot.use_freezer=true \
+persist.device_config.activity_manager_native_boot.freeze_debounce_timeout=10000 \
+dalvik.vm.heaptargetutilization=0.75 \
+dalvik.vm.heapminfree=2m \
+dalvik.vm.heapmaxfree=8m \
+ro.lmk.use_psi=true \
+ro.lmk.psi_partial_stall_ms=70 \
+ro.lmk.psi_complete_stall_ms=700 \
+ro.lmk.thrashing_limit=100 \
+ro.lmk.thrashing_limit_decay=10 \
+persist.traced.enable=0 \
+profiler.force_disable_err_rpt=1 \
+profiler.force_disable_ulog=1
