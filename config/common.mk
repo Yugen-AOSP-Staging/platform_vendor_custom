@@ -41,7 +41,7 @@ PRODUCT_COPY_FILES += \
     vendor/custom/fonts/GeistSerif-Regular.ttf:$(TARGET_COPY_OUT_PRODUCT)/fonts/GeistSerif-Regular.ttf \
     vendor/custom/fonts/OFL.txt:$(TARGET_COPY_OUT_PRODUCT)/fonts/Geist-OFL.txt
 
-# GMS
+# GMS (set WITH_GMS := false in device config for a Vanilla build)
 include vendor/custom/config/pixel.mk
 
 # EPPE

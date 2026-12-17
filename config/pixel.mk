@@ -1,10 +1,16 @@
-WITH_GMS := true
+# Toggle GMS/Pixel apps (set to false in device config for a Vanilla build)
+WITH_GMS ?= true
 
 # Pixel Clocks
 $(call inherit-product, vendor/pixel/clocks/products/clocks.mk)
 
 # Pixel GMS
+ifeq ($(WITH_GMS),true)
 $(call inherit-product, vendor/pixel/gms/products/gms.mk)
+PRODUCT_PRODUCT_PROPERTIES += ro.custom.gms=true
+else
+PRODUCT_PRODUCT_PROPERTIES += ro.custom.gms=false
+endif
 
 # Pixel GSans
 $(call inherit-product, vendor/pixel/gsans/products/gsans.mk)
