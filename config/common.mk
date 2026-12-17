@@ -75,9 +75,6 @@ PRODUCT_PACKAGES += \
 # Version
 include vendor/custom/config/version.mk
 
-# Updater
-include vendor/custom/config/ota.mk
-
 SOONG_CONFIG_NAMESPACES += lineageGlobalVars
 SOONG_CONFIG_lineageGlobalVars += \
     spoof_first_api_level_32
