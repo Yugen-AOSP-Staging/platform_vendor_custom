@@ -24,7 +24,7 @@ GMS_VARIANT := $(if $(findstring ro.custom.gms=true,$(PRODUCT_PRODUCT_PROPERTIES
 .PHONY: yugen
 yugen: $(INTERNAL_OTA_PACKAGE_TARGET) $(DEFAULT_GOAL)
 	$(hide) _cdate=$$(date -u -d @$$(cat $(BUILD_DATETIME_FILE)) +%Y%m%d-%H%M); \
-		_pkg="$(PRODUCT_OUT)/YugenProject_$(CUSTOM_VERSION)-$(GMS_VARIANT)-$${_cdate}.zip"; \
+		_pkg="$(PRODUCT_OUT)/YugenProject_$(CUSTOM_VERSION)-$(GMS_VARIANT)-$(CUSTOM_BUILD_TYPE)-$${_cdate}.zip"; \
 		rm -f "$(PRODUCT_OUT)"/YugenProject_$(CUSTOM_VERSION)-*.zip "$(PRODUCT_OUT)"/YugenProject_$(CUSTOM_VERSION)-*.zip.md5sum; \
 		ln -f $(INTERNAL_OTA_PACKAGE_TARGET) "$$_pkg"; \
 		$(MD5) "$$_pkg" | sed "s|$(PRODUCT_OUT)/||" > "$${_pkg}.md5sum"; \

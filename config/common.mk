@@ -72,11 +72,11 @@ PRODUCT_PACKAGES += \
     GoogleDialerOverlayCustom \
     SettingsOverlayCustom
 
-# Updater
-include vendor/custom/config/ota.mk
-
 # Version
 include vendor/custom/config/version.mk
+
+# Updater
+include vendor/custom/config/ota.mk
 
 SOONG_CONFIG_NAMESPACES += lineageGlobalVars
 SOONG_CONFIG_lineageGlobalVars += \
