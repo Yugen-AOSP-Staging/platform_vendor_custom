@@ -10,9 +10,11 @@ $(call inherit-product, vendor/pixel/clocks/products/clocks.mk)
 
 # Pixel GMS
 ifeq ($(WITH_GMS),true)
+CUSTOM_PACKAGE_TYPE := GMS
 $(call inherit-product, vendor/pixel/gms/products/gms.mk)
 PRODUCT_PRODUCT_PROPERTIES += ro.custom.gms=true
 else
+CUSTOM_PACKAGE_TYPE := Vanilla
 PRODUCT_PRODUCT_PROPERTIES += ro.custom.gms=false
 endif
 

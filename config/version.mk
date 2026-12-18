@@ -1,7 +1,11 @@
 CUSTOM_PLATFORM_VERSION := 1.0-BETA
 
-# Official/unofficial build type: set YUGEN_BUILD_TYPE := OFFICIAL in the device
-# product makefile. Defaults to UNOFFICIAL.
+# Official/unofficial build type: set YUGEN_BUILD_TYPE := OFFICIAL (or
+# IS_OFFICIAL := true) in the device product makefile BEFORE inheriting
+# vendor/custom/config/common*.mk. Defaults to UNOFFICIAL.
+ifeq ($(strip $(IS_OFFICIAL)),true)
+    YUGEN_BUILD_TYPE := OFFICIAL
+endif
 YUGEN_BUILD_TYPE ?= UNOFFICIAL
 ifneq ($(filter OFFICIAL Official official,$(strip $(YUGEN_BUILD_TYPE))),)
     CUSTOM_BUILD_TYPE := Official
@@ -9,7 +13,8 @@ else
     CUSTOM_BUILD_TYPE := Unofficial
 endif
 
-# Maintainer name: set YUGEN_MAINTAINER := <name> in the device product makefile.
+# Maintainer name: set YUGEN_MAINTAINER := <name> in the device product
+# makefile BEFORE inheriting vendor/custom/config/common*.mk.
 YUGEN_MAINTAINER ?= Unknown
 YUGEN_MAINTAINER := $(patsubst "%",%,$(strip $(YUGEN_MAINTAINER)))
 

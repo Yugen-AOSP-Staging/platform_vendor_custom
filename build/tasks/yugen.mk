@@ -28,4 +28,12 @@ yugen: $(INTERNAL_OTA_PACKAGE_TARGET) $(DEFAULT_GOAL)
 		rm -f "$(PRODUCT_OUT)"/YugenProject_$(CUSTOM_VERSION)-*.zip "$(PRODUCT_OUT)"/YugenProject_$(CUSTOM_VERSION)-*.zip.md5sum; \
 		ln -f $(INTERNAL_OTA_PACKAGE_TARGET) "$$_pkg"; \
 		$(MD5) "$$_pkg" | sed "s|$(PRODUCT_OUT)/||" > "$${_pkg}.md5sum"; \
-		echo "Package Complete: $$_pkg" >&2
+		_elapsed=$$(( $$(date +%s) - $$(cat $(BUILD_DATETIME_FILE)) )); \
+		bash vendor/custom/build/tasks/ascii_output.sh \
+			"$$_pkg" \
+			"$(CUSTOM_VERSION)-$(GMS_VARIANT)-$(CUSTOM_BUILD_TYPE)-$${_cdate}" \
+			"$(GMS_VARIANT)" \
+			"$(CUSTOM_BUILD_TYPE)" \
+			"$(if $(CUSTOM_BUILD),$(CUSTOM_BUILD),$(TARGET_DEVICE))" \
+			"$(YUGEN_MAINTAINER)" \
+			"$$_elapsed"
