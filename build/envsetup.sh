@@ -9,11 +9,9 @@ function check_product()
         echo "Couldn't locate the top of the tree. Try setting TOP." >&2
         return
     fi
-    if (echo -n $1 | grep -q -e "^custom_") ; then
-        CUSTOM_BUILD=$(echo -n $1 | sed -e 's/^custom_//g')
-    else
-        CUSTOM_BUILD=
-    fi
+    # Product names are the bare device codename (e.g. "fog"). Devices still
+    # using the legacy "custom_<codename>" prefix are normalized to the codename.
+    CUSTOM_BUILD=$(echo -n "$1" | sed -e 's/^custom_//g')
     export CUSTOM_BUILD
 
         TARGET_PRODUCT=$1 \
@@ -56,7 +54,7 @@ function breakfast()
                 variant="userdebug"
             fi
 
-            lunch custom_$target-$aosp_target_release-$variant
+            lunch $target-$aosp_target_release-$variant
         fi
     fi
     return $?

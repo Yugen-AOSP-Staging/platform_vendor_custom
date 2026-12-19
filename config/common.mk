@@ -102,6 +102,12 @@ PRODUCT_PACKAGES += \
 # Version
 include vendor/custom/config/version.mk
 
+# Per-codename configuration.
+# CUSTOM_BUILD is the device codename (the product name with the custom_ prefix
+# stripped), so a device "custom_fog" automatically picks up
+# vendor/custom/config/fog.mk when present. Optional for every device.
+$(call inherit-product-if-exists, vendor/custom/config/$(CUSTOM_BUILD).mk)
+
 SOONG_CONFIG_NAMESPACES += lineageGlobalVars
 SOONG_CONFIG_lineageGlobalVars += \
     spoof_first_api_level_32

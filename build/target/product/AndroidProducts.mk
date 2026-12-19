@@ -15,7 +15,7 @@
 #
 
 PRODUCT_MAKEFILES := \
-    $(LOCAL_DIR)/custom_gsi_arm64.mk
+    $(LOCAL_DIR)/gsi_arm64.mk
 
 COMMON_LUNCH_CHOICES := \
-    custom_gsi_arm64-userdebug
+    gsi_arm64-userdebug
