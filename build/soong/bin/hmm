@@ -3,6 +3,8 @@ cat <<EOF
 Additional YugenProject functions:
 - brunch:          Runs "breakfast" and "mka bacon" for the provided device target.
 - breakfast:       Wrapper for "lunch".
+- yugen:           Branded "lunch": "yugen [codename] [user|userdebug|eng]" (auto-detects codename, defaults to userdebug).
+- yugenify:        Branded "m": builds the YugenProject OTA target ("mka yugen") for the current lunch target.
 - eat:             Reboots to recovery and installs the compiled OTA package.
 - omnom:           Runs "brunch" and "eat" for the provided device target.
 - cout:            Changes directory to out.

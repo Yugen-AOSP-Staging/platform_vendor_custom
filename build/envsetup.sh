@@ -62,6 +62,102 @@ function breakfast()
 
 alias bib=breakfast
 
+# Resolve the device codename from the argument, the current product, the
+# current directory (device/<vendor>/<codename>[/...]) or a connected device.
+function _yugen_codename()
+{
+    local codename="$1"
+
+    if [ -n "$codename" ]; then
+        echo "${codename#custom_}"
+        return 0
+    fi
+
+    local top="$ANDROID_BUILD_TOP"
+    if command -v gettop >/dev/null 2>&1; then
+        top=$(gettop 2>/dev/null)
+    fi
+    if [ -n "$top" ]; then
+        local rel
+        rel=$(pwd -P | sed -e "s#^$top/##")
+        case "$rel" in
+            device/*/*)
+                local dir="${rel#device/}"
+                dir="${dir#*/}"
+                local candidate="${dir%%/*}"
+                local f
+                for f in "$top"/device/*/"$candidate"/"$candidate".mk \
+                         "$top"/device/*/"$candidate"/"custom_$candidate".mk; do
+                    if [ -f "$f" ]; then
+                        echo "$candidate"
+                        return 0
+                    fi
+                done
+                ;;
+        esac
+    fi
+
+    if [ -n "$TARGET_PRODUCT" ]; then
+        echo "${TARGET_PRODUCT#custom_}"
+        return 0
+    fi
+
+    if command -v adb >/dev/null 2>&1; then
+        codename=$(adb getprop ro.product.device 2>/dev/null | tr -d '\r')
+        if [ -n "$codename" ]; then
+            echo "$codename"
+            return 0
+        fi
+    fi
+
+    return 1
+}
+
+# Branded replacement for "lunch".
+# Usage: yugen [codename] [user|userdebug|eng]
+function yugen()
+{
+    local codename_arg="$1"
+    local variant_arg="$2"
+    case "$codename_arg" in
+        user|userdebug|eng)
+            variant_arg="$codename_arg"
+            codename_arg=""
+            ;;
+    esac
+
+    local codename
+    if ! codename=$(_yugen_codename "$codename_arg"); then
+        echo "Could not determine the device codename." >&2
+        echo "Usage: yugen [codename] [user|userdebug|eng]" >&2
+        return 1
+    fi
+
+    local variant="${variant_arg:-userdebug}"
+    case "$variant" in
+        user|userdebug|eng) ;;
+        *)
+            echo "Invalid build variant '$variant'. Use user, userdebug or eng." >&2
+            return 1
+            ;;
+    esac
+
+    echo "Lunching $codename-$variant..."
+    breakfast "$codename" "$variant"
+}
+
+# Branded replacement for "m": build the YugenProject OTA target for the
+# current lunch target.
+function yugenify()
+{
+    if [ -z "$TARGET_PRODUCT" ]; then
+        echo "No lunch target selected. Run 'yugen [codename] [user|userdebug|eng]' first." >&2
+        return 1
+    fi
+
+    mka yugen "$@"
+}
+
 function eat()
 {
     if [ "$OUT" ] ; then

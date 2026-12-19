@@ -15,7 +15,7 @@
 #
 
 PRODUCT_MAKEFILES := \
-    $(LOCAL_DIR)/gsi_arm64.mk
+    $(LOCAL_DIR)/yugen_gsi_arm64.mk
 
 COMMON_LUNCH_CHOICES := \
-    gsi_arm64-userdebug
+    yugen_gsi_arm64-userdebug
