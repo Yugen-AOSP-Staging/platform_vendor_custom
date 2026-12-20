@@ -99,6 +99,18 @@ endif
 PRODUCT_PACKAGES += \
     TouchGestures
 
+# Yugen Wallpaper Effects
+PRODUCT_PACKAGES += \
+    YugenWallpaperEffects \
+    libtensorflowlite_jni \
+    libtensorflowlite_gpu_jni
+
+PRODUCT_ARTIFACT_PATH_REQUIREMENT_ALLOWED_LIST += \
+    system/lib/libtensorflowlite_jni.so \
+    system/lib64/libtensorflowlite_jni.so \
+    system/lib/libtensorflowlite_gpu_jni.so \
+    system/lib64/libtensorflowlite_gpu_jni.so
+
 # Version
 include vendor/custom/config/version.mk
 
