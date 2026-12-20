@@ -102,6 +102,21 @@ PRODUCT_PACKAGES += \
 # Version
 include vendor/custom/config/version.mk
 
+# About page device renders (maintained in a separate repo).
+YUGEN_DEVICE_IMAGE_DIR := vendor/yugen/device_images
+YUGEN_DEVICE_CODENAME := $(shell echo "$(CUSTOM_BUILD)" | tr '[:upper:]' '[:lower:]')
+YUGEN_DEVICE_IMAGE := $(firstword \
+    $(wildcard $(YUGEN_DEVICE_IMAGE_DIR)/$(YUGEN_DEVICE_CODENAME).webp) \
+    $(wildcard $(YUGEN_DEVICE_IMAGE_DIR)/$(YUGEN_DEVICE_CODENAME).png) \
+    $(wildcard $(YUGEN_DEVICE_IMAGE_DIR)/$(CUSTOM_BUILD).webp) \
+    $(wildcard $(YUGEN_DEVICE_IMAGE_DIR)/$(CUSTOM_BUILD).png))
+ifneq ($(strip $(YUGEN_DEVICE_IMAGE)),)
+ifeq ($(CUSTOM_BUILD_TYPE),Official)
+PRODUCT_COPY_FILES += \
+    $(YUGEN_DEVICE_IMAGE):$(TARGET_COPY_OUT_PRODUCT)/etc/yugen/device_images/$(YUGEN_DEVICE_CODENAME)$(suffix $(YUGEN_DEVICE_IMAGE))
+endif
+endif
+
 # Per-codename configuration.
 # CUSTOM_BUILD is the device codename (the product name with the custom_ prefix
 # stripped), so a device "custom_fog" automatically picks up
