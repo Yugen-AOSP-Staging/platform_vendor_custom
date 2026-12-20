@@ -111,6 +111,10 @@ PRODUCT_ARTIFACT_PATH_REQUIREMENT_ALLOWED_LIST += \
     system/lib/libtensorflowlite_gpu_jni.so \
     system/lib64/libtensorflowlite_gpu_jni.so
 
+# Yugen Backgrounds
+PRODUCT_PACKAGES += \
+    YugenBackgrounds
+
 # Version
 include vendor/custom/config/version.mk
 
