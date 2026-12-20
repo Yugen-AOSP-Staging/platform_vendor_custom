@@ -43,4 +43,10 @@ endif
 $(call inherit-product, vendor/pixel/sounds/products/sounds.mk)
 
 # Pixel ThemePicker
+# Set WITH_PIXEL_THEMEPICKER := true to use Google's WallpaperPickerGoogleRelease.
+# Default is false so the AOSP/Yugen ThemePicker is used while keeping Pixel wallpapers.
+WITH_PIXEL_THEMEPICKER ?= false
 $(call inherit-product, vendor/pixel/themepicker/products/themepicker.mk)
+ifneq ($(WITH_PIXEL_THEMEPICKER),true)
+PRODUCT_PACKAGES := $(filter-out WallpaperPickerGoogleRelease,$(PRODUCT_PACKAGES))
+endif
