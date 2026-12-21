@@ -115,6 +115,10 @@ PRODUCT_ARTIFACT_PATH_REQUIREMENT_ALLOWED_LIST += \
 PRODUCT_PACKAGES += \
     YugenBackgrounds
 
+# Yugen Widgets
+PRODUCT_PACKAGES += \
+    YugenWidgets
+
 # Version
 include vendor/custom/config/version.mk
 
