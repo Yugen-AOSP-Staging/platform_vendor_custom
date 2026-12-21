@@ -8,7 +8,7 @@
 
 <permissions>
 
-    <privapp-permissions package="com.android.yugen.updater">
+    <privapp-permissions package="com.yugen.updater">
         <permission name="android.permission.ACCESS_CACHE_FILESYSTEM" />
         <permission name="android.permission.ACCESS_NETWORK_STATE" />
         <permission name="android.permission.FOREGROUND_SERVICE" />
