@@ -119,6 +119,13 @@ PRODUCT_PACKAGES += \
 PRODUCT_PACKAGES += \
     YugenWidgets
 
+# Yugen Updater
+PRODUCT_PACKAGES += \
+    Updater
+
+PRODUCT_COPY_FILES += \
+    vendor/custom/config/permissions/privapp-permissions-custom.xml:$(TARGET_COPY_OUT_SYSTEM_EXT)/etc/permissions/privapp-permissions-custom.xml
+
 # Version
 include vendor/custom/config/version.mk
 
