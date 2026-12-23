@@ -113,7 +113,8 @@ PRODUCT_ARTIFACT_PATH_REQUIREMENT_ALLOWED_LIST += \
 
 # Yugen Backgrounds
 PRODUCT_PACKAGES += \
-    YugenBackgrounds
+    YugenBackgrounds \
+    AxThemePicker
 
 # Yugen Widgets
 PRODUCT_PACKAGES += \
